@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     """Application settings."""
 
     app_name: str = "CHANGEME: My API"
-    debug: bool = True
+    debug: bool = False
 
     class Config:
         env_file = ".env"
