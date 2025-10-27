@@ -9,7 +9,8 @@
       "console": "integratedTerminal",
       "justMyCode": true,
       "cwd": "${workspaceFolder}/backend",
-      "noDebug": true
+      "noDebug": true,
+      "preLaunchTask": "docker-compose up"
     },
     {
       "name": "FastAPI: Debug",
@@ -18,7 +19,8 @@
       "program": "${workspaceFolder}/backend/main.py",
       "console": "integratedTerminal",
       "justMyCode": true,
-      "cwd": "${workspaceFolder}/backend"
+      "cwd": "${workspaceFolder}/backend",
+      "preLaunchTask": "docker-compose up"
     }
   ]
 }
