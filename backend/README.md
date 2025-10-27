@@ -19,7 +19,25 @@ pip install -r requirements.txt
 
 ### 3. Configure Application
 
-Edit `src/config.py` and replace `CHANGEME` values with your application settings.
+Copy `.env.example` to `.env` and replace `CHANGEME` values:
+
+```bash
+cp .env.example .env
+# Edit .env with your settings
+```
+
+### 4. Start Database (Optional - if using database features)
+
+```bash
+# From project root
+docker-compose up -d
+```
+
+### 5. Run Migrations (Optional - if using database features)
+
+```bash
+alembic upgrade head
+```
 
 ## Running the Server
 
@@ -106,6 +124,75 @@ DEBUG=false
 - **Ruff**: Fast linting and formatting (runs on save in VSCode)
 - **Type checking**: Strict mode enabled via Pylance
 - **direnv**: Auto-activates venv when entering backend directory
+
+## Database
+
+### Creating Migrations
+
+When you add or modify models, create a migration:
+
+```bash
+# Auto-generate migration from model changes
+alembic revision --autogenerate -m "add users table"
+
+# Review the generated migration in alembic/versions/
+# Then apply it:
+alembic upgrade head
+```
+
+### Common Migration Commands
+
+```bash
+# Create empty migration
+alembic revision -m "migration name"
+
+# Apply all pending migrations
+alembic upgrade head
+
+# Downgrade one migration
+alembic downgrade -1
+
+# Show current version
+alembic current
+
+# Show migration history
+alembic history
+```
+
+### Creating Models
+
+1. Create a new model file in `src/models/`
+2. Import it in `src/models/__init__.py` so Alembic can find it
+3. Generate and run migration
+
+Example:
+
+```python
+# src/models/user.py
+from sqlalchemy import Column, Integer, String
+from src.database import Base
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, unique=True, index=True, nullable=False)
+    name = Column(String, nullable=False)
+```
+
+```python
+# src/models/__init__.py
+from src.database import Base
+from src.models.user import User  # Add this import
+
+__all__ = ["Base", "User"]
+```
+
+Then run:
+```bash
+alembic revision --autogenerate -m "add users table"
+alembic upgrade head
+```
 
 ## Health Check
 
