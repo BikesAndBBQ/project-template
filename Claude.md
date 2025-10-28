@@ -113,3 +113,31 @@ When bugs are discovered during feature work:
 - DO NOT fix it in the same commit as feature work
 - Create a dedicated commit for the bug fix later
 - Keep feature commits clean and focused
+
+## Coding Standards
+
+### SQLAlchemy Models
+- Use SQLAlchemy 2.0 style with `Mapped[]` type annotations
+- Import `Mapped` and `mapped_column` from `sqlalchemy.orm`
+- Pattern: `field_name: Mapped[python_type] = mapped_column(...)`
+- For simple fields, `mapped_column()` can be omitted: `name: Mapped[str]`
+- For configured types, pass as first argument: `mapped_column(DateTime(timezone=True), ...)`
+
+Example:
+```python
+from datetime import datetime
+from sqlalchemy import DateTime, String
+from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.sql import func
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    email: Mapped[str] = mapped_column(String, unique=True, index=True)
+    name: Mapped[str]  # Simple field, mapped_column() omitted
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now()
+    )
+```
