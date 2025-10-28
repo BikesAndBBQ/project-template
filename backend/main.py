@@ -17,4 +17,5 @@ if __name__ == "__main__":
         host="0.0.0.0",
         port=3000,
         reload=settings.debug,
+        reload_delay=0.5,  # Batch rapid file changes (e.g., during git operations)
     )
